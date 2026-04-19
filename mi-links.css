@@ -1,0 +1,193 @@
+/* ========================================
+   🎨 COLORES — cambiá estos 2 colores!
+======================================== */
+:root {
+  --color-a: #a78bfa;   /* violeta */
+  --color-b: #f472b6;   /* rosa */
+  --fondo:   #0f0a1e;   /* fondo oscuro */
+  --tarjeta: rgba(255, 255, 255, 0.07);
+  --texto:   #ffffff;
+  --texto-suave: rgba(255, 255, 255, 0.6);
+}
+
+/* ========================================
+   BASE
+======================================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background-color: var(--fondo);
+  color: var(--texto);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  padding: 48px 20px 64px;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* Burbujas decorativas de fondo */
+.burbuja {
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.25;
+  pointer-events: none;
+  z-index: 0;
+}
+.burbuja-1 {
+  width: 380px; height: 380px;
+  background: var(--color-a);
+  top: -120px; right: -120px;
+}
+.burbuja-2 {
+  width: 320px; height: 320px;
+  background: var(--color-b);
+  bottom: -80px; left: -80px;
+}
+
+/* ========================================
+   CONTENEDOR PRINCIPAL
+======================================== */
+.contenedor {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 460px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* ========================================
+   FOTO DE PERFIL
+======================================== */
+.foto-wrap {
+  position: relative;
+  margin-bottom: 20px;
+}
+
+/* Anillo degradado alrededor de la foto */
+.foto-wrap::before {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--color-a), var(--color-b));
+  z-index: -1;
+}
+
+.foto {
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+  border: 4px solid var(--fondo);
+}
+
+/* ========================================
+   NOMBRE
+======================================== */
+.nombre {
+  font-size: 2rem;
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 12px;
+  /* Nombre con degradado */
+  background: linear-gradient(135deg, var(--color-a), var(--color-b));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ========================================
+   BIO / DESCRIPCIÓN
+======================================== */
+.bio {
+  text-align: center;
+  color: var(--texto-suave);
+  font-size: 0.88rem;
+  line-height: 1.8;
+  margin-bottom: 28px;
+}
+
+/* ========================================
+   LINKS / TARJETAS
+======================================== */
+.lista-links {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+}
+
+.tarjeta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 22px;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: var(--tarjeta);
+  color: var(--texto);
+  text-decoration: none;
+  font-size: 0.95rem;
+  font-weight: 600;
+  backdrop-filter: blur(10px);
+  transition: transform 0.2s, border-color 0.2s, background 0.2s;
+}
+
+.tarjeta:hover {
+  transform: translateY(-3px);
+  border-color: rgba(255, 255, 255, 0.28);
+  background: rgba(255, 255, 255, 0.12);
+}
+
+/* Tarjeta destacada con degradado */
+.tarjeta-destacada {
+  border-color: rgba(167, 139, 250, 0.45);
+  background: linear-gradient(
+    135deg,
+    rgba(167, 139, 250, 0.15),
+    rgba(244, 114, 182, 0.15)
+  );
+}
+
+.tarjeta-destacada:hover {
+  background: linear-gradient(
+    135deg,
+    rgba(167, 139, 250, 0.28),
+    rgba(244, 114, 182, 0.28)
+  );
+}
+
+.tarjeta-etiqueta {
+  flex: 1;
+  text-align: center;
+}
+
+.tarjeta-flecha {
+  opacity: 0.5;
+  font-size: 1rem;
+  transition: opacity 0.2s;
+}
+
+.tarjeta:hover .tarjeta-flecha {
+  opacity: 1;
+}
+
+/* ========================================
+   PIE DE PÁGINA
+======================================== */
+.pie {
+  margin-top: 40px;
+  font-size: 0.78rem;
+  color: var(--texto-suave);
+  opacity: 0.6;
+}
