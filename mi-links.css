@@ -172,12 +172,6 @@ body {
   text-align: center;
 }
 
-.tarjeta-flecha {
-  opacity: 0.5;
-  font-size: 1rem;
-  transition: opacity 0.2s;
-}
-
 .tarjeta:hover .tarjeta-flecha {
   opacity: 1;
 }
